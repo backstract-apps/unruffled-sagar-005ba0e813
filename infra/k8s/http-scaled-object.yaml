@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: unruffled-sagar-005ba0e813-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-946e67-coll-ce188b3b57a74868a78f9357247059a1/ # e.g. /infallible-naveen-... unruffled-sagar-005ba0e813/
+  scaleTargetRef:
+    name: unruffled-sagar-005ba0e813-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: unruffled-sagar-005ba0e813-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
